@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WeatherNow — City Weather Dashboard</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-condition="sunny">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="logo">🌦️ <span>Weather<b>Now</b></span></div>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button id="btnC" class="unit-btn active">°C</button>
+        <button id="btnF" class="unit-btn">°F</button>
+      </div>
+    </header>
+
+    <form id="searchForm" class="search-card" novalidate>
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="cityInput" type="text" placeholder="Search city — try Lagos, Abuja, London..." autocomplete="off" />
+      </div>
+      <button type="submit" class="search-btn">Search →</button>
+      <p id="searchMsg" class="search-msg" aria-live="polite"></p>
+    </form>
+
+    <!-- Filled by renderCurrent() -->
+    <section id="currentCard" class="current-card"></section>
+
+    <section class="stats-row" id="statsRow"></section>
+
+    <div class="section-head">
+      <h2>7-Day Forecast</h2>
+      <span id="forecastMeta">Updated just now</span>
+    </div>
+
+    <!-- Filled by renderForecast() - NOTHING hard-coded here -->
+    <section id="forecastGrid" class="forecast-grid"></section>
+
+    <footer class="footer">Built with vanilla JS • Data from <code>sampleWeather</code> in script.js • Week 2 @ SkillMe</footer>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
